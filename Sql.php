@@ -1,5 +1,7 @@
 <?php
 
+declare (strict_types=1);
+
 class Sql extends PDO {
 
     private $conn;
@@ -10,6 +12,10 @@ class Sql extends PDO {
         $this->conn = new PDO("mysql:host=localhost;dbname=dbphp7", "root", "");
 
     }
+
+    // resolver problema da versão do PHP 7 atualmente estou no 8.2
+
+    
 
 }
 

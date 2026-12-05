@@ -1,22 +1,12 @@
 <?php
 
-spl_autoload_register(function($className){
+spl_autoload_register(function($class_name){
 
-	if(file_exists("" . DIRECTORY_SEPARATOR . "" . $className . ".php") === true) {
-		require_once ("" . DIRECTORY_SEPARATOR . $className . ".php");
-	}else{
-		throw new Exception("Não existe a function com o nome especidicado", 1);
-		
+	$filename = $class_name . ".php";
+
+	if(file_exists($filename)){
+		require_once($filename);
 	}
-
 });
-
-
-
-
-
-
-
-
 
 ?>

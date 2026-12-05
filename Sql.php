@@ -13,7 +13,7 @@ class Sql extends PDO {
 
     }
 
-    private function setParams($statement, $parameters = array())
+    private function setParams($statement, $parameters = [])
         {
             foreach($parameters as $key => $value){
 
@@ -21,12 +21,13 @@ class Sql extends PDO {
 
         }
     }
+
     private function setParam($statement, $key, $value)
     {
         $this->setParams($key, $value);
     }
 
-    public function query($rawQuery, $params = array())
+    public function execQuery($rawQuery, $params = [])
     {
         //fazendo assiciação dos nossos parametros:
 
@@ -38,16 +39,17 @@ class Sql extends PDO {
 
         return $stmt;
 
-        public function Select($rawQuery, $params = array()):array
+    }
+
+     public function select(object $rawQuery, $params = array())
         {
           //precisamos ter a variavel do $stmt, pois ele e um objeto, e o metodo esta no objeto ("fetchAll()");
             
-            $stmt = $this->query($rawQuery, $params);
+            $stmt = $this->execQuery($rawQuery, $params);
 
             $stmt->fetchAll(PDO::FETCH_ASSOC);
         }
 
-    }
  
 }
 

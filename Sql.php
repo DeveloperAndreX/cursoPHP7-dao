@@ -41,7 +41,7 @@ class Sql extends PDO {
 
     }
 
-     public function select(object $rawQuery, $params = array())
+     public function select($rawQuery, $params = array())
         {
           //precisamos ter a variavel do $stmt, pois ele e um objeto, e o metodo esta no objeto ("fetchAll()");
             

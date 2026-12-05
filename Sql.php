@@ -26,16 +26,29 @@ class Sql extends PDO {
         $this->setParams($key, $value);
     }
 
-    public function Query($rawQuery, $params = array())
+    public function query($rawQuery, $params = array())
     {
-        $stmt = $this->conn->prepare($rawQuery);
-
         //fazendo assiciação dos nossos parametros:
 
-        
-    }
+        $stmt = $this->conn->prepare($rawQuery);
 
-    
+        $stmt->setParams($stmt, $params);
+
+        $stmt->execute();
+
+        return $stmt;
+
+        public function Select($rawQuery, $params = array()):array
+        {
+          //precisamos ter a variavel do $stmt, pois ele e um objeto, e o metodo esta no objeto ("fetchAll()");
+            
+            $stmt = $this->query($rawQuery, $params);
+
+            $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+
+    }
+ 
 }
 
 

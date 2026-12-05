@@ -52,9 +52,6 @@ class Sql extends PDO  {
     {
         $stmt = $this->execQuery($rawQuery, $params);
 
-        $php_version_using = PHP_VERSION . " " . " CURRENT ID: " . PHP_VERSION_ID . "<br/>";
-
-
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
@@ -67,26 +64,10 @@ class Sql extends PDO  {
 
     protected array $values;
 
-    public function setPHP_info(){
+    public function __toString()
+    {
         
-    $array = ['ID_PHP: ' => PHP_VERSION,
-              'ID_VERSAO_DO_PHP: ' .  PHP_VERSION_ID ];
-    $this->values = $array;
-    $data = json_encode($this->values);
-
-    return $data;
-
-    /*
-        foreach($this->values as $key => $value){
-
-        echo " " . $key . "<br>";
-        echo " " . $value . "<br>";
-        echo "<hr>";
-
-        }
-    */
     }
-}
 
-
-?>
+ }
+    ?>

@@ -11,7 +11,7 @@ $obj = new Dados_adicionais(); // instanciando objeto
 
 $user = $sql->select("SELECT * FROM tb_usuarios");
 echo json_encode($user);
-echo json_encode($obj->setPHP_info());
+
 
 
 

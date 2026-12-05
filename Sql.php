@@ -81,13 +81,14 @@ class Sql extends PDO  {
         array_push($array, $this->dados1, $this->dados2, $this->dados3);
         if($array === gettype($array) &&  $array == ""):
             ksort($array);
+
             foreach($array as $row => $value){
                 echo " chave: " . $row;
                 echo " value: " . $value;
                 break;
             }
-
         endif;
+        
         /*
         echo ucfirst("versão do PHP: " . $this->dados1 . " <br>");
         echo ucfirst("id do PHP Atual: " . $this->dados2 . "<br>");

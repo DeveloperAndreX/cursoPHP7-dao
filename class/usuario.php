@@ -84,6 +84,4 @@ class Usuario extends Sql {
 
 }
 
-
-
 ?>

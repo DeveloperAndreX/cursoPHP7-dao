@@ -75,9 +75,9 @@ class Usuario extends Sql {
             "Idusuario" => $this->getIdusuario(),
             "Login" => $this->getDeslogin(),
             "Senha" => $this->getDessenha(),
-            "Dtcadastro" => $this->getDtcadastro()->date_format("d/m/Y H:i:s")
-
-            //format("d/m/Y H:i:s"); 
+            "Dtcadastro" => $this->getDtcadastro()->format("d/m/Y H:i:s")
+            //date_format("d/m/Y H:i:s");
+            //
         ));
         
     }

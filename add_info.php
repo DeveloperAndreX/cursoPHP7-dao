@@ -6,16 +6,13 @@ spl_autoload_register(function($classe){
 	if(file_exists($file)){
 		 require_once($file);
 	}else{
-		// usar aqui o Try Catch
+		try {
+    	throw new Exception('Erro');
+	} catch (Exception $e) {
+   		 echo 'Exceção capturada: ', $e->getMessage(), "\n";
+	}
    }
+
 });
-
-// verificar como funciona para adicionar mais funcions spl_autoload_register. no mesmo arquivo sem ter que criar um separado; 
-
-
-
-
-
-
 
 ?>

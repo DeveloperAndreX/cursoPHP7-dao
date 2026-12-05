@@ -23,7 +23,7 @@ class Sql extends PDO  {
 
     // criando os meus metodos no padrão do PHP 8.2 e PHP 8+
     
-    private function setParams($statement, array $parameters = [])
+    private function setParams(PDOStatement $statement, array $parameters = [])
     {
         foreach ($parameters as $key => $value) {
 
@@ -31,7 +31,7 @@ class Sql extends PDO  {
         }
     }
 
-    private function setParam($statement, $key, $value)
+    private function setParam(PDOStatement $statement, $key, $value)
     {
         $statement->bindValue($key, $value);
     }

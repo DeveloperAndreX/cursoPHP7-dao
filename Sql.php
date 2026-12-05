@@ -62,11 +62,37 @@ class Sql extends PDO  {
  // tentar um metodo __toString aqui. 
  class Dados_adicionais extends Sql {
 
-    protected array $values;
+    protected string $dados1;
+    protected string $dados2;
+    protected string $dados3;
 
+    // getters and setters
+        public function __construct(string $data,string $data2,string $data3)
+    {
+        $this->dados1 = $data;
+        $this->dados2 = $data2;
+        $this->dados3 = $data3;
+        
+    }
+   
     public function __toString()
     {
-        
+        $array = [];
+        array_push($array, $this->dados1, $this->dados2, $this->dados3);
+        if($array === gettype($array) &&  $array == ""):
+            ksort($array);
+            foreach($array as $row => $value){
+                echo " chave: " . $row;
+                echo " value: " . $value;
+                break;
+            }
+
+        endif;
+        /*
+        echo ucfirst("versão do PHP: " . $this->dados1 . " <br>");
+        echo ucfirst("id do PHP Atual: " . $this->dados2 . "<br>");
+        echo ucwords("data: " . $this->dados3 . " ");
+        */
     }
 
  }

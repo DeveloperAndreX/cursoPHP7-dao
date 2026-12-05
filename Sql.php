@@ -66,7 +66,7 @@ class Sql extends PDO  {
     protected string $dados2;
     protected string $dados3;
 
-    // getters and setters
+    // function Construct
         public function __construct(string $data,string $data2,string $data3)
     {
         $this->dados1 = $data;
@@ -77,18 +77,9 @@ class Sql extends PDO  {
    
     public function __toString()
     {
-        $array = [];
-        array_push($array, $this->dados1, $this->dados2, $this->dados3);
-        if($array === gettype($array) &&  $array == ""):
-            ksort($array);
-
-            foreach($array as $row => $value){
-                echo " chave: " . $row;
-                echo " value: " . $value;
-                break;
-            }
-        endif;
         
+        return $this->dados1 . ", " . $this->dados2 . ", " . $this->dados3;
+    
         /*
         echo ucfirst("versão do PHP: " . $this->dados1 . " <br>");
         echo ucfirst("id do PHP Atual: " . $this->dados2 . "<br>");

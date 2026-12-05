@@ -1,6 +1,6 @@
 <?php
 
-declare (strict_types=1);
+
 
 class Sql extends PDO {
 
@@ -13,10 +13,29 @@ class Sql extends PDO {
 
     }
 
-    // resolver problema da versão do PHP 7 atualmente estou no 8.2
+    private function setParams($statement, $parameters = array())
+        {
+            foreach($parameters as $key => $value){
+
+            $statement->bindParam($key, $value);
+
+        }
+    }
+    private function setParam($statement, $key, $value)
+    {
+        $this->setParams($key, $value);
+    }
+
+    public function Query($rawQuery, $params = array())
+    {
+        $stmt = $this->conn->prepare($rawQuery);
+
+        //fazendo assiciação dos nossos parametros:
+
+        
+    }
 
     
-
 }
 
 

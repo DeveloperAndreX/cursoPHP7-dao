@@ -1,5 +1,5 @@
 <?php
-
+// resolvendo problemas de compatibilidade com o PHP 8.2
 
 
 class Sql extends PDO {
@@ -33,7 +33,7 @@ class Sql extends PDO {
 
         $stmt = $this->conn->prepare($rawQuery);
 
-        $stmt->setParams($stmt, $params);
+        $this->setParams($stmt, $params); // referencio o metodo sem o statement. direto, sem colocar na variavel.
 
         $stmt->execute();
 

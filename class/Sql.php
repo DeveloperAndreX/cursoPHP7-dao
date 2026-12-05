@@ -55,8 +55,7 @@ class Sql extends PDO  {
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    // posso criar aqui o meu Create, O meu Delete, e o meu Update para inserir os dados no Banco. 
-    // Foi necessario, a correção com IA do google, pois ha coisas obsoletas do PHP 7 que Mudaram apartir do 8.0
+   
 }
 
  // tentar um metodo __toString aqui. 

@@ -11,7 +11,7 @@ $obj = new Dados_adicionais(PHP_VERSION, PHP_VERSION_ID, date('d/m/y h:i:s')); /
 
 $user = $sql->select("SELECT * FROM tb_usuarios");
 echo json_encode($user);
-echo  json_encode($obj);
+// echo json_encode($obj);
 
 
 

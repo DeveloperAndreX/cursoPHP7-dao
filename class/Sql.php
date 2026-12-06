@@ -59,6 +59,7 @@ class Sql extends PDO  {
 }
 
  // tentar um metodo __toString aqui. 
+ declare(strict_types=1); 
  class Dados_adicionais extends Sql {
 
     protected string $dados1;
@@ -73,15 +74,15 @@ class Sql extends PDO  {
         $this->dados3 = $data3;
         
     }
-
-    public static function definedHour(mixed $current){
+        
+    public static function definedHour(DateTime|string  $current){
         //definindo a data e hora:
         $data = new Datetime("now", new DateTimeZone('America/São_Paulo'));
         $formatador = new IntlDateFormatter(
             "pt-BR", 
             IntlDateFormatter::FULL, // COMPLETA
-            IntlDateFormatter::SHORT,
-            'America/São_Paulo'// CURTA
+            IntlDateFormatter::SHORT, // CURTA
+            'America/São_Paulo'
         );
 
         $current = $formatador->format($data);
@@ -95,7 +96,7 @@ class Sql extends PDO  {
         //setlocale(LC_ALL, "pt_BR", "pt_BR_utf-8", "portuguese");
 
         return strtoupper("<strong> Version do php: </strong>") . " " . $this->dados1 .  ucwords("<strong> ID do PHP: </strong>") . " ". $this->dados2 . "<br/> ";
-        
+
 
     
         /*

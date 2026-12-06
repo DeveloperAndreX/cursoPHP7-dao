@@ -58,6 +58,7 @@ class Usuario extends Sql {
         $results = $sql->select("SELECT * FROM tb_usuarios WHERE idusuario = :ID", array(
             ":ID" => $id
             ));
+            
             if(count($results) > 0 ):
                 $row = $results[0];
 
@@ -68,7 +69,16 @@ class Usuario extends Sql {
             endif;
         
     }
-        // quando colocarmos um objeto aqui, ele vai mostrar na tela: 
+
+    // metodo para mim listar tudo: 
+    public static function  getList(){
+
+        $sql = new Sql();
+
+        return $sql->select("SELECT * FROM tb_usuarios ORDER BY deslogin");
+    }
+        
+
     public function __toString()
     {
         return json_encode(array(

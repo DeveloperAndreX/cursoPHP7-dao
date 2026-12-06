@@ -80,7 +80,7 @@ Note que o Erro: Fatal error: Uncaught Error: Class "IntlDateFormatter" not foun
 
 */
 
-    public static function definedHour(): string
+    public function definedHour(): string
     {
         $date = new DateTime("now", new DateTimeZone('America/Sao_Paulo'));
         $formatador = new IntlDateFormatter(

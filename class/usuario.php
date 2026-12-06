@@ -7,6 +7,7 @@ class Usuario extends Sql {
     private ?string $deslogin;
     private ?string $dessenha;
     private DateTime $dtcadastro;
+    private ?string $idade;
 
     // getters and setters: 
     public function getIdusuario():?int{
@@ -35,6 +36,17 @@ class Usuario extends Sql {
    
     }
 
+    public function setIdade(?string $value){
+
+        $this->idade = $value;
+
+    }
+
+    public function getIdade(): string{
+
+        return $this->idade;
+    }
+
     public function setDessenha( ?string $value){
 
         $this->dessenha = $value;
@@ -51,6 +63,8 @@ class Usuario extends Sql {
         $this->dtcadastro = $value;
     }
 
+    
+
     public function loadByid($id){
 
         $sql = new Sql();
@@ -65,6 +79,7 @@ class Usuario extends Sql {
                 $this->setIdusuario($row['idusuario']);
                 $this->setDeslogin($row['deslogin']);
                 $this->setDessenha($row['dessenha']);
+                $this->setIdade($row['idade']);
                 $this->setDtcadastro(new datetime($row['dtcadastro']));
             endif;
         
@@ -77,7 +92,18 @@ class Usuario extends Sql {
 
         return $sql->select("SELECT * FROM tb_usuarios ORDER BY idusuario");
     }
+    // metodo que busca um usuario:
+
+    public static function search(string $login){
         
+        $sql = new Sql();
+        // devemos substituir %. $login . $login por "%{$login}%"
+        return $sql->select("SELECT * FROM tb_usuarios WHERE deslogin LIKE :SEARCH ORDER BY deslogin", array(
+            // aqui dentro vamos passar um array:
+            ':SEARCH' =>"%{$login}%"
+
+        ));
+    }
 
     public function __toString()
     {
@@ -85,6 +111,7 @@ class Usuario extends Sql {
             "Idusuario" => $this->getIdusuario(),
             "Login" => $this->getDeslogin(),
             "Senha" => $this->getDessenha(),
+            "Idade" => $this->getIdade(),
             "Dtcadastro" => $this->getDtcadastro()->format("d/m/Y H:i:s")
             //date_format("d/m/Y H:i:s");
             //

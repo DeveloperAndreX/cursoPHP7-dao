@@ -20,8 +20,12 @@ $root = new Usuario();
 
 
 // Carrega uma lista de Usuarios
-$lista =  Usuario::getList();
-echo json_encode($lista);
+//$lista =  Usuario::getList();
+//echo json_encode($lista);
+
+$search = Usuario::search("");
+echo json_encode($search);
+
 echo "<br>";
 echo $obj; // usando o metodo toString();
 echo "<br>";

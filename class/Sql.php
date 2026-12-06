@@ -93,12 +93,12 @@ Note que o Erro: Fatal error: Uncaught Error: Class "IntlDateFormatter" not foun
         return $formatador->format($date);
     }
 
-    // Método mágico chamado automaticamente no "echo $obj;"
+    // Método mágico chamado automaticamente no "echo $obj conforme aula.;"
     public function __toString(): string
     {
-        return "ID DO PHP: " . $this->php_id . "<br/>" .
-               "VERSÃO DO PHP: " . $this->version . "<br/>" .
-               "DATA E HORA: " . self::definedHour();
+        return "<b>ID DO PHP: </b>" . $this->php_id . "<br/>" .
+               "<b>VERSÃO DO PHP: </b>" . $this->version . "<br/>" .
+               "<b>DATA E HORA: </b>" . self::definedHour();
     }
 
 }

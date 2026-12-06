@@ -58,7 +58,7 @@ class Usuario extends Sql {
         $results = $sql->select("SELECT * FROM tb_usuarios WHERE idusuario = :ID", array(
             ":ID" => $id
             ));
-            
+
             if(count($results) > 0 ):
                 $row = $results[0];
 
@@ -75,7 +75,7 @@ class Usuario extends Sql {
 
         $sql = new Sql();
 
-        return $sql->select("SELECT * FROM tb_usuarios ORDER BY deslogin");
+        return $sql->select("SELECT * FROM tb_usuarios ORDER BY idusuario");
     }
         
 

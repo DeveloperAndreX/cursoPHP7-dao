@@ -7,9 +7,9 @@ spl_autoload_register(function($classe){
 		 require_once($file);
 	}else{
 		try {
-    	throw new Exception('Erro');
+    	throw new Exception('Erro!');
 	} catch (Exception $e) {
-   		 echo 'Exceção capturada: ', $e->getMessage(), "\n";
+   		 echo ucfirst('Exceção capturada com sucesso!: '), $e->getMessage(), "\n";
 	}
    }
 

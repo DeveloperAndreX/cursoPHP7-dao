@@ -77,7 +77,7 @@ class Sql extends PDO  {
     public function __toString()
     {
         
-        return $this->dados1 . ", " . $this->dados2 . ", " . $this->dados3;
+        return ucwords("<strong> Version do php: </strong>") . " " . $this->dados1 .  ucwords("<strong> ID do PHP: </strong>") . " ". $this->dados2 . " " . ucwords(" <strong> data e Hora: </strong>") . $this->dados3;
     
         /*
         echo ucfirst("versão do PHP: " . $this->dados1 . " <br>");

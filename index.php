@@ -20,10 +20,11 @@ $root = new Usuario();
 
 
 // Carrega uma lista de Usuarios
-$lista =  static::getList();
+$lista =  Usuario::getList();
 echo json_encode($lista);
-echo "<br/>";
+echo "<br>";
 echo $obj; // usando o metodo toString();
+echo "<br>";
 echo "<hr>";
 
 ?>

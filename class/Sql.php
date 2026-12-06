@@ -59,43 +59,42 @@ class Sql extends PDO  {
 }
 
  // tentar um metodo __toString aqui. 
- declare(strict_types=1); 
+ 
  class Dados_adicionais extends Sql {
 
     protected string $dados1;
     protected string $dados2;
-    protected string $dados3;
+ 
 
     // function Construct
-        public function __construct(string $data,string $data2,string $data3)
+        public function __construct(string $value1,string $value2)
     {
-        $this->dados1 = $data;
-        $this->dados2 = $data2;
-        $this->dados3 = $data3;
+        $this->dados1 = $value1;
+        $this->dados2 = $value2;
+              
         
     }
         
-    public static function definedHour(DateTime|string  $current){
+    public static function definedHour():string{
         //definindo a data e hora:
-        $data = new Datetime("now", new DateTimeZone('America/São_Paulo'));
+        $date = new Datetime("now", new DateTimeZone('America/Sao_Paulo'));
         $formatador = new IntlDateFormatter(
             "pt-BR", 
             IntlDateFormatter::FULL, // COMPLETA
             IntlDateFormatter::SHORT, // CURTA
-            'America/São_Paulo'
+            'America/Sao_Paulo'
         );
 
-        $current = $formatador->format($data);
+        return $formatador->format($date);
 
-        return $current;
-
-    }
+        
+        }
    
     public function __toString()
     {
         //setlocale(LC_ALL, "pt_BR", "pt_BR_utf-8", "portuguese");
 
-        return strtoupper("<strong> Version do php: </strong>") . " " . $this->dados1 .  ucwords("<strong> ID do PHP: </strong>") . " ". $this->dados2 . "<br/> ";
+        return strtoupper("<strong> Version do php: </strong>") . " " . $this->dados1 .  ucwords("<strong> ID do PHP: </strong>") . " ". $this->dados2 . "DATA E HORA" . static::definedHour() . "<br> ";
 
 
     

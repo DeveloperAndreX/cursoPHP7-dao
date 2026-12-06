@@ -8,10 +8,10 @@ require_once ("add_info.php");
 
 $version = PHP_VERSION;
 $php_id = PHP_VERSION_ID;
-$datetime = date('d/m/y h:i:s');
+
 
 $sql = new  Sql(); // instanciando o Objeto; 
-$obj = new Dados_adicionais($version, $php_id, $datetime); // instanciando objeto 
+$obj = new Dados_adicionais($version, $php_id); // instanciando objeto 
 $root = new Usuario();
 
 $root->loadByid(3);

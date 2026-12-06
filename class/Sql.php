@@ -60,50 +60,47 @@ class Sql extends PDO  {
 
  // tentar um metodo __toString aqui. 
  
- class Dados_adicionais extends Sql {
+ class Dados_adicionais
+{
+    private string $version;
+    private int $php_id;
 
-    protected string $dados1;
-    protected string $dados2;
- 
-
-    // function Construct
-        public function __construct(string $value1,string $value2)
+    public function __construct(string $version, int $php_id)
     {
-        $this->dados1 = $value1;
-        $this->dados2 = $value2;
-              
-        
+        $this->version = $version;
+        $this->php_id  = $php_id;
     }
-        
-    public static function definedHour():string{
-        //definindo a data e hora:
-        $date = new Datetime("now", new DateTimeZone('America/Sao_Paulo'));
+ /*
+ini
+;extension=intl
+removido para que a function IntlDateFormatter>>FULL e SHORT funcionem perfeitamente:
+Note que o Erro: Fatal error: Uncaught Error: Class "IntlDateFormatter" not found in 
+
+
+
+*/
+
+    public static function definedHour(): string
+    {
+        $date = new DateTime("now", new DateTimeZone('America/Sao_Paulo'));
         $formatador = new IntlDateFormatter(
             "pt-BR", 
-            IntlDateFormatter::FULL, // COMPLETA
-            IntlDateFormatter::SHORT, // CURTA
+            IntlDateFormatter::FULL,
+            IntlDateFormatter::SHORT,
             'America/Sao_Paulo'
         );
 
         return $formatador->format($date);
-
-        
-        }
-   
-    public function __toString()
-    {
-        //setlocale(LC_ALL, "pt_BR", "pt_BR_utf-8", "portuguese");
-
-        return strtoupper("<strong> Version do php: </strong>") . " " . $this->dados1 .  ucwords("<strong> ID do PHP: </strong>") . " ". $this->dados2 . "DATA E HORA" . static::definedHour() . "<br> ";
-
-
-    
-        /*
-        echo ucfirst("versão do PHP: " . $this->dados1 . " <br>");
-        echo ucfirst("id do PHP Atual: " . $this->dados2 . "<br>");
-        echo ucwords("data: " . $this->dados3 . " ");
-        */
     }
 
- }
-    ?>
+    // Método mágico chamado automaticamente no "echo $obj;"
+    public function __toString(): string
+    {
+        return "ID DO PHP: " . $this->php_id . "<br/>" .
+               "VERSÃO DO PHP: " . $this->version . "<br/>" .
+               "DATA E HORA: " . self::definedHour();
+    }
+
+}
+
+?>

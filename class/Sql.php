@@ -73,11 +73,30 @@ class Sql extends PDO  {
         $this->dados3 = $data3;
         
     }
+
+    public static function definedHour(mixed $current){
+        //definindo a data e hora:
+        $data = new Datetime("now", new DateTimeZone('America/São_Paulo'));
+        $formatador = new IntlDateFormatter(
+            "pt-BR", 
+            IntlDateFormatter::FULL, // COMPLETA
+            IntlDateFormatter::SHORT,
+            'America/São_Paulo'// CURTA
+        );
+
+        $current = $formatador->format($data);
+
+        return $current;
+
+    }
    
     public function __toString()
     {
+        //setlocale(LC_ALL, "pt_BR", "pt_BR_utf-8", "portuguese");
+
+        return strtoupper("<strong> Version do php: </strong>") . " " . $this->dados1 .  ucwords("<strong> ID do PHP: </strong>") . " ". $this->dados2 . "<br/> ";
         
-        return ucwords("<strong> Version do php: </strong>") . " " . $this->dados1 .  ucwords("<strong> ID do PHP: </strong>") . " ". $this->dados2 . " " . ucwords(" <strong> data e Hora: </strong>") . $this->dados3;
+
     
         /*
         echo ucfirst("versão do PHP: " . $this->dados1 . " <br>");

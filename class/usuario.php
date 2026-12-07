@@ -102,7 +102,6 @@ class Usuario extends Sql {
         return $sql->select("SELECT * FROM tb_usuarios WHERE deslogin LIKE :SEARCH ORDER BY deslogin", array(
             // aqui dentro vamos passar um array:
             ':SEARCH' =>"%{$login}%"
-
         ));
     }
 

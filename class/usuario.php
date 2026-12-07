@@ -65,7 +65,7 @@ class Usuario extends Sql {
 
     
 
-    public function loadByid($id){
+    public function loadByid( string $id){
 
         $sql = new Sql();
 

@@ -97,7 +97,8 @@ class Usuario extends Sql {
     public static function search(string $login){
         
         $sql = new Sql();
-        // devemos substituir %. $login . $login por "%{$login}%"
+        // devemos substituir %. $login . $login por "%{$login}%"  Cuidado, pois no Curso de PHP 7 e utilizado isso.
+        // ERRO: 
         return $sql->select("SELECT * FROM tb_usuarios WHERE deslogin LIKE :SEARCH ORDER BY deslogin", array(
             // aqui dentro vamos passar um array:
             ':SEARCH' =>"%{$login}%"

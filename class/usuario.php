@@ -106,6 +106,32 @@ class Usuario extends Sql {
         ));
     }
 
+    // Esse metodo aqui, obtem os dados do usuario Autenticado, passar o login e a senha corretos para carregar os dados usuario:
+    public function login(?string $login, ?string $password){
+
+             $sql = new Sql();
+
+        $results = $sql->select("SELECT * FROM tb_usuarios WHERE deslogin = :LOGIN AND dessenha = :PASSWORD", array(
+            "LOGIN" => $login,
+            "PASSWORD" => $password
+            ));
+
+            if(count($results) > 0 ):
+                $row = $results[0];
+
+                $this->setIdusuario($row['idusuario']);
+                $this->setDeslogin($row['deslogin']);
+                $this->setDessenha($row['dessenha']);
+                $this->setIdade($row['idade']);
+                $this->setDtcadastro(new datetime($row['dtcadastro']));
+            else:
+                // caso não tenha, vamos estourar um erro, uma Exception:
+                throw new Exception("Login ou Senha Invalidos!");
+            endif;
+
+
+    }
+
     public function __toString()
     {
         return json_encode(array(

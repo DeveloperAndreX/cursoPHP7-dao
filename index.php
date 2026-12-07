@@ -23,8 +23,15 @@ $root = new Usuario();
 //$lista =  Usuario::getList();
 //echo json_encode($lista);
 
-$search = Usuario::search("");
-echo json_encode($search);
+//$search = Usuario::search("an");
+//echo json_encode($search);
+
+//carrega um usuario usando um login e a senha
+
+$usuario = new Usuario();
+$usuario->login("anderson","134655");
+
+echo $usuario;
 
 echo "<br>";
 echo $obj; // usando o metodo toString();

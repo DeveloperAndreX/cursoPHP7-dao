@@ -106,7 +106,9 @@ class Usuario extends Sql {
         ));
     }
 
-    // Esse metodo aqui, obtem os dados do usuario Autenticado, passar o login e a senha corretos para carregar os dados usuario:
+    // Esse metodo aqui, obtem os dados do usuario Autenticado,
+    // passar o login e a senha corretos para carregar os dados usuario:
+
     public function login(?string $login, ?string $password){
 
              $sql = new Sql();
@@ -128,7 +130,6 @@ class Usuario extends Sql {
                 // caso não tenha, vamos estourar um erro, uma Exception:
                 throw new Exception("Login ou Senha Invalidos!");
             endif;
-
 
     }
 

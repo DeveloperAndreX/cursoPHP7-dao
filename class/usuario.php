@@ -104,7 +104,7 @@ class Usuario extends Sql {
             ':SEARCH' =>"%{$login}%"
         ));
     }
-    // Esse metodo aqui, obtem os dados do usuario Autenticado,
+    // Esse metodo aqui, obtem os dados do usuario Autenticado
     // passar o login e a senha corretos para carregar os dados usuario:
 
     public function login(?string $login, ?string $password){

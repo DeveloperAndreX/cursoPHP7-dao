@@ -1,4 +1,5 @@
 <?php
+//spl_autoload_register and spl_autoload_unregister();
 spl_autoload_register(function($classe){
 
 	$file = "class" . DIRECTORY_SEPARATOR .  $classe . ".php";

@@ -122,7 +122,7 @@ class Usuario extends Sql {
 
     }
 
-    public function setData($data){
+    public function setData(?mixed $data){
 
                 $this->setIdusuario($data['idusuario']);
                 $this->setDeslogin($data['deslogin']);
@@ -151,6 +151,15 @@ class Usuario extends Sql {
             
     }
 
+    // nota: esse metodo construtor, vou deixar setado como vazio, pois toda vez que chamamos a classe Usuario() ele pede algo;
+    public function __construct(?string $login = "", ?string $password = "")
+    {
+        $this->setDeslogin($login);
+        $this->setDessenha($password);
+        
+    }
+
+    
     public function __toString()
     {
         return json_encode(array(

@@ -31,10 +31,8 @@ $root = new Usuario();
 
 //echo $usuario;
 
-$aluno = new Usuario();
+$aluno = new Usuario("Aluno", "@lun0");
 
-$aluno->setDeslogin("Aluno");
-$aluno->setDessenha("@lun0");
 $aluno->insert();
 
 echo $aluno;

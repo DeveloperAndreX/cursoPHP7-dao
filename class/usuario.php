@@ -159,7 +159,7 @@ class Usuario extends Sql {
         
     }
 
-    public function update(?string $login, ?string $password):void
+    public function update($login,$password)
     
     {
         $this->getDeslogin($login);
@@ -170,13 +170,13 @@ class Usuario extends Sql {
         $sql->execQuery("UPDATE tb_usuarios SET deslogin = :LOGIN, dessenha = :PASSWORD WHERE idusuario = :ID ", array(
             ':LOGIN' => $this->getDeslogin(),
             ':PASSOWRD' => $this->getDessenha(),
-            'ID' => $this->getId()
+            ':ID' => $this->getIdusuario()
         ));
 
     }
     // metodo pra atualizar somente a idade pois retorna NULL
     
-    public  function updateOnlyIdade(?string $idade):void{
+    public function updateOnlyIdade(?string $idade):void{
 
     $this->getIdade($idade);
 

@@ -32,11 +32,16 @@ $obj = new Dados_adicionais($version, $php_id); // instanciando objeto.
 
 //echo $usuario;
 
-$aluno = new Usuario("Aluno", "@lun0");
+//$aluno = new Usuario("Aluno", "@lun0");
+//$aluno->insert();
+//echo $aluno;
 
-$aluno->insert();
+$update = new Usuario();
 
-echo $aluno;
+$update->loadByid(16);
+
+//$update->update("andre", "1235546");
+//echo $update; 
 
 echo "<br>";
 echo $obj; // usando o metodo toString();

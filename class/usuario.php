@@ -169,7 +169,7 @@ class Usuario extends Sql {
 
         $sql->execQuery("UPDATE tb_usuarios SET deslogin = :LOGIN, dessenha = :PASSWORD WHERE idusuario = :ID ", array(
             ':LOGIN' => $this->getDeslogin(),
-            ':PASSOWRD' => $this->getDessenha(),
+            ':PASSWORD' => $this->getDessenha(),
             ':ID' => $this->getIdusuario()
         ));
 

@@ -6,11 +6,11 @@ require_once ("add_info.php");
 
 // variaveis de versão:
 
-$version = PHP_VERSION;
-$php_id = PHP_VERSION_ID;
+//$version = PHP_VERSION;
+//$php_id = PHP_VERSION_ID;
 
-$sql = new  Sql(); // instanciando o Objeto; 
-$obj = new Dados_adicionais($version, $php_id); // instanciando objeto.
+//$sql = new  Sql(); // instanciando o Objeto; 
+//$obj = new Dados_adicionais($version, $php_id); // instanciando objeto.
 
 //$root = new Usuario();
 
@@ -38,14 +38,18 @@ $obj = new Dados_adicionais($version, $php_id); // instanciando objeto.
 
 $update = new Usuario();
 
-$update->loadByid(16);
+//$update->loadByid(2);
+$update->update("Melissa","!@#$$%%&");
+//echo $update;
+$update  = Usuario::getList();
+echo json_encode($update);
 
 //$update->update("andre", "1235546");
 //echo $update; 
 
-echo "<br>";
-echo $obj; // usando o metodo toString();
-echo "<br>";
-echo "<hr>";
+//echo "<br>";
+//echo $obj; // usando o metodo toString();
+//echo "<br>";
+//echo "<hr>";
 
 ?>

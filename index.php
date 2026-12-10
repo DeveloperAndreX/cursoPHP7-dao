@@ -26,10 +26,19 @@ $root = new Usuario();
 //echo json_encode($search);
 
 //carrega um usuario usando um login e a senha
-$usuario = new Usuario();
-$usuario->login("anderson","134655");
+//$usuario = new Usuario();
+//$usuario->login("anderson","134655");
 
-echo $usuario;
+//echo $usuario;
+
+$aluno = new Usuario();
+
+$aluno->setDeslogin("Aluno");
+$aluno->setDessenha("@lun0");
+$aluno->insert();
+
+echo $aluno;
+
 echo "<br>";
 echo $obj; // usando o metodo toString();
 echo "<br>";

@@ -11,7 +11,8 @@ $php_id = PHP_VERSION_ID;
 
 $sql = new  Sql(); // instanciando o Objeto; 
 $obj = new Dados_adicionais($version, $php_id); // instanciando objeto.
-$root = new Usuario();
+
+//$root = new Usuario();
 
 // carrega um usuario;
 //$root->loadByid(3);

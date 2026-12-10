@@ -42,7 +42,7 @@ class Usuario extends Sql {
 
     }
 
-    public function getIdade(): string{
+    public function getIdade(): ?string{
 
         return $this->idade;
     }
@@ -122,7 +122,7 @@ class Usuario extends Sql {
 
     }
 
-    public function setData(?mixed $data){
+    public function setData($data){
 
                 $this->setIdusuario($data['idusuario']);
                 $this->setDeslogin($data['deslogin']);
@@ -159,7 +159,7 @@ class Usuario extends Sql {
         
     }
 
-    
+
     public function __toString()
     {
         return json_encode(array(

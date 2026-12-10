@@ -159,6 +159,36 @@ class Usuario extends Sql {
         
     }
 
+    public function update(?string $login, ?string $password):void
+    
+    {
+        $this->getDeslogin($login);
+        $this->getDessenha($password);    
+            
+        $sql = new Sql();
+
+        $sql->execQuery("UPDATE tb_usuarios SET deslogin = :LOGIN, dessenha = :PASSWORD WHERE idusuario = :ID ", array(
+            ':LOGIN' => $this->getDeslogin(),
+            ':PASSOWRD' => $this->getDessenha(),
+            'ID' => $this->getId()
+        ));
+
+    }
+    // metodo pra atualizar somente a idade pois retorna NULL
+    
+    public  function updateOnlyIdade(?string $idade):void{
+
+    $this->getIdade($idade);
+
+    $sql = new Sql();
+
+    $sql->execQuery("UPDATE tb_usuarios SET idade = :IDADE WHERE idade = NULL", array(
+
+        ':IDADE' => $this->getIdade()
+    ));
+        
+    }
+
 
     public function __toString()
     {

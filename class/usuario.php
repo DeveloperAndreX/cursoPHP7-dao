@@ -1,7 +1,7 @@
 <?php
 
 class Usuario extends Sql {
-    
+
 
     // 1. Inicializando as propriedades com = null para evitar erro no PHP 8.2
     private ?int $idusuario = null;
@@ -100,9 +100,10 @@ class Usuario extends Sql {
     public function insert(): void {
         $sql = new Sql();
 
-        $results = $sql->select("CALL sp_usuarios_insert(:LOGIN, :PASSWORD)", array(
+        $results = $sql->select("CALL sp_usuarios_insert(:LOGIN, :PASSWORD, :IDADE)", array(
             ':LOGIN' => $this->getDeslogin(),
-            ':PASSWORD' => $this->getDessenha()
+            ':PASSWORD' => $this->getDessenha(),
+            ':IDADE' => $this->getIdade()
         ));
 
         if (count($results) > 0):
@@ -110,9 +111,10 @@ class Usuario extends Sql {
         endif;
     }
 
-    public function __construct(?string $login = "", ?string $password = "") {
+    public function __construct(?string $login = "", ?string $password = "", ?string $idade = NULL) {
         $this->setDeslogin($login);
         $this->setDessenha($password);
+        $this->setIdade($idade);
     }
 
     // 2. Usando setDeslogin e setDessenha para gravar os novos valores

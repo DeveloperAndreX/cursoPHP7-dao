@@ -10,6 +10,8 @@ class Usuario extends Sql {
     private ?DateTime $dtcadastro = null;
     private ?string $idade = null;
 
+    // getters and setters:
+
     public function getIdusuario(): ?int {
         return $this->idusuario;
     }
@@ -132,6 +134,7 @@ class Usuario extends Sql {
     }
 
     // 3. Usando setIdade e IS NULL no SQL
+    
     public function updateOnlyIdade(?string $idade): void {
         $this->setIdade($idade);
 

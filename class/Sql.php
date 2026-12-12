@@ -21,7 +21,7 @@ class Sql extends PDO  {
         }
     }
 
-    // criando os meus metodos no padrão do PHP 8.2 e PHP 8+
+    // criando os meus metodos no padrão do PHP 8.2 e PHP 8+;
     
     private function setParams(PDOStatement $statement, array $parameters = [])
     {

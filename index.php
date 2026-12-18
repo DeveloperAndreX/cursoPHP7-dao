@@ -42,7 +42,7 @@ $update->update("Melissa","!@#$$%%&");
 */
 $usuario = new Usuario();
 
-$usuario->loadByid(7);
+$usuario->loadByid(1);
 
 $usuario->delete();
 

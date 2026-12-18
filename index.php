@@ -35,10 +35,13 @@ $obj = new Dados_adicionais($version, $php_id); // instanciando objeto.
 //$aluno = new Usuario("Aluno", "@lun0");
 //$aluno->insert();
 //echo $aluno;
-
+/*
 $update = new Usuario();
 //$update->loadByid(2);
 $update->update("Melissa","!@#$$%%&");
+*/
+$usuario = new Usuario();
+
 
 //echo $update;
 $update  = Usuario::getList();

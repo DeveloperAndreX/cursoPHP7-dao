@@ -133,7 +133,24 @@ class Usuario extends Sql {
         ));
     }
 
+    public function delete(): void
+{
+    $sql = new Sql();
+
+    $sql->execQuery(
+        'DELETE FROM tb_usuarios WHERE idusuario = :ID',
+        [
+            ':ID' => $this->getIdusuario(),
+        ]
+    );
+
+    $this->setIdusuario(0);
+    $this->setDeslogin('');
+    $this->setDessenha('');
+    $this->setDtcadastro(new DateTime());
+}
     // 3. Usando setIdade e IS NULL no SQL
+    
     
     public function updateOnlyIdade(?string $idade): void {
         $this->setIdade($idade);

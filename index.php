@@ -42,7 +42,11 @@ $update->update("Melissa","!@#$$%%&");
 */
 $usuario = new Usuario();
 
+$usuario->loadByid(7);
 
+$usuario->delete();
+
+echo $usuario;
 //echo $update;
 $update  = Usuario::getList();
 echo json_encode($update);
